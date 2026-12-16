@@ -62,7 +62,7 @@ export interface CoachPositionGrounding {
 }
 
 export interface DetailedCoachExplanation {
-  source: 'stockfish' | 'local';
+  source: 'stockfish' | 'engine' | 'local' | 'gemini';
   headline: string;
   explanation: string;
   playedComparison?: string;
@@ -290,6 +290,28 @@ export interface ExternalEngineGrounding {
 
 function uciFromMove(move: Move): string {
   return `${move.from}${move.to}${move.promotion ?? ''}`;
+}
+
+/**
+ * Deriva un grounding de motor a partir del buscador táctico local (rankMoves),
+ * de modo que buildEngineDeepExplanation ejecute siempre un análisis profundo
+ * cuando no se le proporciona un grounding externo (por ejemplo, de Stockfish).
+ */
+function buildLocalEngineOverride(fen: string): ExternalEngineGrounding | undefined {
+  try {
+    const candidates = rankMoves(fen, 2, 1600);
+    if (candidates.length === 0) return undefined;
+    const best = candidates[0];
+    return {
+      bestMoveUci: best.uci,
+      evalWhiteCp: best.evalSideCp,
+      pvUci: [best.uci],
+      pvLine: [best.uci],
+      alternativeUcis: candidates.slice(1, 3).map((c) => c.uci),
+    };
+  } catch {
+    return undefined;
+  }
 }
 
 /**
@@ -572,7 +594,11 @@ export function buildEngineDeepExplanation(params: {
   /** Nombre del motor usado para encabezar la explicación didáctica. */
   engineName?: string;
 }): DetailedCoachExplanation {
-  const g = params.grounding ?? buildPositionCoachContext(params);
+  // Si no se recibió un grounding ya calculado, se construye ejecutando el motor
+  // de análisis profundo (local) sobre la posición: por eso el resultado se reporta
+  // como 'engine'. Un grounding externo sin línea del motor (p. ej. fallback puro)
+  // sigue reportándose como 'local'.
+  const g = params.grounding ?? buildPositionCoachContext({ ...params, engineOverride: buildLocalEngineOverride(params.fen) });
   const topWeakness = params.profile.recurringWeaknesses[0];
   // Usa el candidato ya ordenado del grounding (incluye overrides de Stockfish)
   // para que el titular coincida con la mejor jugada reportada.
@@ -581,6 +607,10 @@ export function buildEngineDeepExplanation(params: {
     ? describeHeadlinePhrase(new Chess(params.fen), bestCandidate.move)
     : 'coordinar mejor tus piezas';
   const engineName = params.engineName ?? (g.enginePvLine && g.enginePvLine.length > 0 ? 'Stockfish' : 'el motor local');
+
+  // El motor de análisis profundo (local o Stockfish) se reporta como 'engine';
+  // solo el fallback puramente heurístico sin grounding de motor es 'local'.
+  const usesEngineGrounding = Boolean(g.enginePvLine && g.enginePvLine.length > 0) || engineName !== 'el motor local';
 
   const headline = g.playedMovePlain
     ? g.playedArrow
@@ -611,7 +641,7 @@ export function buildEngineDeepExplanation(params: {
     : `Para tu nivel (${params.profile.currentElo} ELO): comprueba siempre qué pieza amenaza el rival antes de soltar tu jugada.`;
 
   return {
-    source: engineName === 'Stockfish' ? 'stockfish' : 'local',
+    source: usesEngineGrounding ? 'engine' : 'local',
     headline: sanitizeAlgebraicNotation(headline),
     explanation: sanitizeAlgebraicNotation(explanation),
     playedComparison: playedComparison ? sanitizeAlgebraicNotation(playedComparison) : undefined,
