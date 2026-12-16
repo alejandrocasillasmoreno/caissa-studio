@@ -9,6 +9,7 @@ import { buildTargetedRemedialLesson } from './src/chess/remedial';
 import { buildSpacedRepetitionLesson, syncSpacedCardsWithGames } from './src/chess/spacedRepetition';
 import { buildSpeedDrillSession } from './src/chess/trainingPlan';
 import { ChessService } from './server/services/chessService';
+import { StockfishService } from './server/services/stockfishService';
 import { CoachAiError, CoachAiService } from './server/services/coachAiService';
 import { MemoryStorageService, MemoryValidationError } from './server/services/memoryService';
 
@@ -37,7 +38,8 @@ async function bootstrap() {
   app.use(express.json({ limit: '512kb' }));
 
   const memoryService = new MemoryStorageService();
-  const chessService = new ChessService();
+  const stockfishService = new StockfishService();
+  const chessService = new ChessService(stockfishService);
   const coachAiService = new CoachAiService();
 
   // Microservice Health Check
@@ -103,7 +105,7 @@ async function bootstrap() {
   });
 
   // Chess Engine Microservice Endpoints
-  app.post('/api/engine/move', (req: Request, res: Response, next: NextFunction) => {
+  app.post('/api/engine/move', async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { fen, targetElo, personality, studentWeakness } = req.body ?? {};
       if (!isValidFen(fen)) {
@@ -121,7 +123,7 @@ async function bootstrap() {
           : undefined;
       const validWeakness: SkillCategory | undefined =
         typeof studentWeakness === 'string' ? (studentWeakness as SkillCategory) : undefined;
-      const move = chessService.computeAiMove(fen, elo, {
+      const move = await chessService.computeAiMove(fen, elo, {
         personality: validPersonality,
         studentWeakness: validWeakness,
       });

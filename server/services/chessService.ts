@@ -6,6 +6,7 @@ import {
   summarizeGameForMemory,
   type AdaptiveMoveOptions,
 } from '../../src/chess/engine';
+import type { ExternalEngineGrounding } from '../../src/chess/coachContext';
 import {
   buildPositionCoachContext,
   buildEngineDeepExplanation,
