@@ -282,6 +282,8 @@ export interface ExternalEngineGrounding {
   evalWhiteCp: number;
   /** PV en UCI (mejor línea calculada por el motor) */
   pvUci?: string[];
+  /** Alias legible de la línea principal en UCI */
+  pvLine?: string[];
   /** Jugadas alternativas en UCI ordenadas por preferencia del motor */
   alternativeUcis?: string[];
 }
@@ -537,6 +539,8 @@ export function buildPositionCoachContext(params: {
     stepByStepHints,
     evalLabel,
     engineDigestForPrompt,
+    candidates,
+    enginePvLine: params.engineOverride?.pvLine,
   };
 }
 
@@ -570,10 +574,13 @@ export function buildEngineDeepExplanation(params: {
 }): DetailedCoachExplanation {
   const g = params.grounding ?? buildPositionCoachContext(params);
   const topWeakness = params.profile.recurringWeaknesses[0];
-  const bestCandidate = rankMoves(params.fen, 2, 1600)[0];
+  // Usa el candidato ya ordenado del grounding (incluye overrides de Stockfish)
+  // para que el titular coincida con la mejor jugada reportada.
+  const bestCandidate = g.candidates[0] ?? rankMoves(params.fen, 2, 1600)[0];
   const shortBestPhrase = bestCandidate
     ? describeHeadlinePhrase(new Chess(params.fen), bestCandidate.move)
     : 'coordinar mejor tus piezas';
+  const engineName = params.engineName ?? (g.enginePvLine && g.enginePvLine.length > 0 ? 'Stockfish' : 'el motor local');
 
   const headline = g.playedMovePlain
     ? g.playedArrow
@@ -604,7 +611,7 @@ export function buildEngineDeepExplanation(params: {
     : `Para tu nivel (${params.profile.currentElo} ELO): comprueba siempre qué pieza amenaza el rival antes de soltar tu jugada.`;
 
   return {
-    source: 'stockfish',
+    source: engineName === 'Stockfish' ? 'stockfish' : 'local',
     headline: sanitizeAlgebraicNotation(headline),
     explanation: sanitizeAlgebraicNotation(explanation),
     playedComparison: playedComparison ? sanitizeAlgebraicNotation(playedComparison) : undefined,
