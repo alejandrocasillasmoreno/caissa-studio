@@ -427,7 +427,11 @@ export const RealTimeCoachPanel: React.FC<RealTimeCoachPanelProps> = ({
           >
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#18201C]/10 pb-2">
               <span className="text-[11px] font-semibold text-[#1B4332]">
-                {aiExplanation.data.source === 'gemini' ? 'Entrenador IA' : 'Motor Táctico Local'} ·{' '}
+                {aiExplanation.data.source === 'gemini'
+                  ? 'Entrenador IA'
+                  : aiExplanation.data.source === 'stockfish' || aiExplanation.data.source === 'engine'
+                    ? 'Motor de Análisis'
+                    : 'Motor Táctico Local'} ·{' '}
                 {aiExplanation.data.grounding.phase} · {aiExplanation.data.grounding.materialSummary}
               </span>
               {explanationMatchesBoard && (
