@@ -1,0 +1,377 @@
+{
+  "profileId": "default",
+  "displayName": "Aprendiz Caissa",
+  "createdAt": "2026-11-18T19:54:12.062Z",
+  "updatedAt": "2026-12-10T19:47:44.642Z",
+  "currentElo": 566,
+  "gamesPlayed": 2,
+  "wins": 1,
+  "losses": 1,
+  "draws": 0,
+  "averageAccuracy": 70,
+  "skillRatings": {
+    "opening": 81,
+    "tactics": 60,
+    "kingSafety": 66,
+    "centerControl": 79,
+    "endgame": 63,
+    "blunderControl": 65
+  },
+  "eloHistory": [
+    {
+      "date": "2026-11-18",
+      "elo": 542,
+      "accuracy": 64
+    },
+    {
+      "date": "2026-11-19",
+      "elo": 566,
+      "accuracy": 76
+    }
+  ],
+  "recurringWeaknesses": [
+    {
+      "key": "kingSafety:O-O",
+      "label": "Retrasar el enroque en la apertura",
+      "category": "kingSafety",
+      "occurrences": 2,
+      "lastSeenAt": "2026-11-18T19:54:12.062Z",
+      "exampleLesson": "Enrocar antes de lanzar ataques evita que tu rey quede vulnerable en el centro."
+    },
+    {
+      "key": "tactics:missed",
+      "label": "Omitir capturas tácticas o piezas colgadas",
+      "category": "tactics",
+      "occurrences": 2,
+      "lastSeenAt": "2026-11-19T19:54:12.062Z",
+      "exampleLesson": "Revisa siempre si el rival dejó una pieza o peón central sin suficiente defensa."
+    }
+  ],
+  "recurringStrengths": [
+    {
+      "key": "centerControl:strong",
+      "label": "Buen control de casillas centrales",
+      "category": "centerControl",
+      "occurrences": 2,
+      "lastSeenAt": "2026-11-19T19:54:12.062Z",
+      "exampleLesson": "Ocupas el centro con peones y piezas menores desde las primeras jugadas."
+    },
+    {
+      "key": "opening:scheme",
+      "label": "Orden sólido de desarrollo en apertura",
+      "category": "opening",
+      "occurrences": 2,
+      "lastSeenAt": "2026-11-19T19:54:12.062Z",
+      "exampleLesson": "Sacaste tus piezas menores antes de mover la dama."
+    }
+  ],
+  "practicedOpenings": {
+    "italiana": {
+      "attempts": 1,
+      "lastAccuracy": 64
+    },
+    "londres": {
+      "attempts": 1,
+      "lastAccuracy": 76
+    }
+  },
+  "completedLessonIds": [
+    "fund-1-desarrollo",
+    "real-errors-kingSafety"
+  ],
+  "generatedLessons": [
+    {
+      "id": "sm2-repaso-2026-12-10",
+      "title": "Repaso Inteligente (Repetición Espaciada SM-2)",
+      "category": "kingSafety",
+      "difficulty": "Personalizada",
+      "targetWeakness": "Retención de errores reales (Seguridad del Rey)",
+      "summary": "Tu algoritmo de memoria programó 2 posición(es) de tus partidas según su fecha de olvido. Resolverlas sin pistas amplía el intervalo hasta el dominio permanente.",
+      "keyTakeaways": [
+        "Acertar a la primera sin pistas multiplica los días hasta el siguiente repaso.",
+        "Repetir un fallo real reinicia la tarjeta a hoy para consolidar la corrección.",
+        "Revisa amenazas del rival y piezas sin defensa antes de soltar tu pieza."
+      ],
+      "drills": [
+        {
+          "id": "sr-drill-sr-1b66xe4-0",
+          "cardId": "sr-1b66xe4",
+          "prompt": "Repaso inteligente (Apertura Italiana): en tu partida anterior dejaste escapar la mejor jugada. Encuentra la continuación correcta a la primera.",
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 6",
+          "playerColor": "w",
+          "solutionUci": "e1g1",
+          "solutionSan": "O-O",
+          "hint": "Fallo en el posicionamiento del caballo: salió al ataque antes de poner a salvo a tu rey con el enroque.",
+          "explanation": "¡Patrón fijado! Fallo en el posicionamiento del caballo: salió al ataque antes de poner a salvo a tu rey con el enroque.",
+          "previousMistakeSan": "Ng5",
+          "previousMistakeLesson": "Fallo en el posicionamiento del caballo: salió al ataque antes de poner a salvo a tu rey con el enroque.",
+          "sourceGameLabel": "Tarjeta SM-2 · Apertura Italiana",
+          "nextReviewLabel": "Para repasar hoy"
+        },
+        {
+          "id": "sr-drill-sr-l53ly7-1",
+          "cardId": "sr-l53ly7",
+          "prompt": "Repaso inteligente (Apertura Italiana): en tu partida anterior dejaste escapar la mejor jugada. Encuentra la continuación correcta a la primera.",
+          "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p1N1/2B1P3/3P4/PPP2PPP/RNBQK2R w KQ - 2 9",
+          "playerColor": "w",
+          "solutionUci": "b1c3",
+          "solutionSan": "Nc3",
+          "hint": "Sacrificaste tu alfil sin suficientes piezas apoyando el ataque.",
+          "explanation": "¡Patrón fijado! Sacrificaste tu alfil sin suficientes piezas apoyando el ataque.",
+          "previousMistakeSan": "Bxf7+",
+          "previousMistakeLesson": "Sacrificaste tu alfil sin suficientes piezas apoyando el ataque.",
+          "sourceGameLabel": "Tarjeta SM-2 · Apertura Italiana",
+          "nextReviewLabel": "Para repasar hoy"
+        },
+        {
+          "id": "fund-1-d1",
+          "prompt": "Juegan Blancas: Ambos bandos acaban de avanzar su peón del rey al centro. Saca tu caballo hacia el centro para atacar el peón enemigo sin defensa.",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "playerColor": "w",
+          "solutionUci": "g1f3",
+          "solutionSan": "Nf3",
+          "hint": "Lleva tu caballo del lado del rey hacia el centro, nunca hacia el borde lateral.",
+          "explanation": "¡Exacto! Desarrollaste el caballo hacia el centro: controla casillas clave, ataca el peón enemigo y abre el camino para poner a salvo a tu rey.",
+          "nextReviewLabel": "Refuerzo de fundamento"
+        },
+        {
+          "id": "fund-1-d2",
+          "prompt": "Juegan Blancas: Tu caballo ya está activo y el rival defendió su peón. Saca ahora tu alfil de casillas claras apuntando hacia el punto más débil cerca del rey enemigo.",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "playerColor": "w",
+          "solutionUci": "f1c4",
+          "solutionSan": "Bc4",
+          "hint": "Mueve el alfil blanco por la diagonal larga mirando hacia el peón que solo defiende el rey rival.",
+          "explanation": "¡Bien! Tu alfil domina el centro y presiona el punto más vulnerable alrededor del rey negro.",
+          "nextReviewLabel": "Refuerzo de fundamento"
+        }
+      ],
+      "fromRealGames": true,
+      "createdAt": "2026-12-10T19:47:44.639Z"
+    },
+    {
+      "id": "flash-tactics-1795301561740",
+      "title": "Sesión Relámpago: Táctica y Combinaciones",
+      "category": "tactics",
+      "difficulty": "Personalizada",
+      "targetWeakness": "Retrasar el enroque en la apertura",
+      "summary": "Entrenamiento intensivo de repetición espaciada: resuelve tus posiciones críticas reales sin ayudas para fijar el patrón correcto a la primera.",
+      "keyTakeaways": [
+        "Calcula las amenazas del rival antes de mover cualquier pieza.",
+        "Prioriza la seguridad de tu rey y comprueba que ninguna pieza quede sin defensa.",
+        "Resuelve la serie sin pistas para obtener Dominio Real (+6 pts)."
+      ],
+      "drills": [
+        {
+          "id": "remedial-game-1795300761233-17-1",
+          "prompt": "Posición real de tu partida (Apertura de Peón de Rey): aquí cometiste un fallo (error grave). Encuentra una jugada mucho más sólida para corregir esa situación.",
+          "fen": "r2qkb1r/ppp2ppp/2n5/4p3/6Q1/2nP4/PPP2PPP/R1B1KBNR w KQkq - 0 9",
+          "playerColor": "w",
+          "solutionUci": "b2c3",
+          "solutionSan": "bxc3",
+          "hint": "Observa qué caballo del rival está sin defensa o mal protegido para capturarlo con tu peón.",
+          "explanation": "¡Bien corregido! El rival tenía un caballo sin defensa que podías capturar gratis. Conviene aprovechar la captura de su caballo con tu peón.",
+          "previousMistakeSan": "Qc4",
+          "previousMistakeLesson": "El rival tenía un caballo sin defensa que podías capturar gratis. Conviene aprovechar la captura de su caballo con tu peón.",
+          "sourceGameLabel": "Partida real · Apertura de Peón de Rey (2026-11-21)"
+        },
+        {
+          "id": "remedial-game-1795300761233-27-0",
+          "prompt": "Posición real de tu partida (Apertura de Peón de Rey): aquí cometiste un fallo (error grave). Encuentra una jugada mucho más sólida para corregir esa situación.",
+          "fen": "r3k2r/ppp2ppp/2n5/4p3/5q2/3P4/QPPK2PP/R4BNR w kq - 0 14",
+          "playerColor": "w",
+          "solutionUci": "d2e2",
+          "solutionSan": "Ke2",
+          "hint": "Busca una jugada segura que coordine tus piezas y proteja a tu rey.",
+          "explanation": "¡Bien corregido! Era más preciso reposicionar tu rey para coordinar mejor la defensa y el ataque. Era más preciso reposicionar tu rey para coordinar mejor la defensa y el ataque.",
+          "previousMistakeSan": "Kc3",
+          "previousMistakeLesson": "Era más preciso reposicionar tu rey para coordinar mejor la defensa y el ataque. Era más preciso reposicionar tu rey para coordinar mejor la defensa y el ataque.",
+          "sourceGameLabel": "Partida real · Apertura de Peón de Rey (2026-11-21)"
+        },
+        {
+          "id": "remedial-game-1795300761233-25-2",
+          "prompt": "Posición real de tu partida (Apertura de Peón de Rey): aquí cometiste un fallo (imprecisión). Encuentra una jugada mucho más sólida para corregir esa situación.",
+          "fen": "r3k2r/ppp2ppp/2n5/4p1q1/8/3P4/QPPK1PPP/R4BNR w kq - 1 13",
+          "playerColor": "w",
+          "solutionUci": "d2e2",
+          "solutionSan": "Ke2",
+          "hint": "Busca una jugada segura que coordine tus piezas y proteja a tu rey.",
+          "explanation": "¡Bien corregido! Era más preciso reposicionar tu rey para coordinar mejor la defensa y el ataque. Era más preciso reposicionar tu rey para coordinar mejor la defensa y el ataque.",
+          "previousMistakeSan": "f4",
+          "previousMistakeLesson": "Era más preciso reposicionar tu rey para coordinar mejor la defensa y el ataque. Era más preciso reposicionar tu rey para coordinar mejor la defensa y el ataque.",
+          "sourceGameLabel": "Partida real · Apertura de Peón de Rey (2026-11-21)"
+        },
+        {
+          "id": "remedial-seed-italiana-01-17-1",
+          "prompt": "Posición real de tu partida (Apertura Italiana): aquí cometiste un fallo (error). Encuentra una jugada mucho más sólida para corregir esa situación.",
+          "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p1N1/2B1P3/3P4/PPP2PPP/RNBQK2R w KQ - 2 9",
+          "playerColor": "w",
+          "solutionUci": "b1c3",
+          "solutionSan": "Nc3",
+          "hint": "Busca una jugada segura que coordine tus piezas y proteja a tu rey.",
+          "explanation": "¡Bien corregido! Sacrificaste tu alfil sin suficientes piezas apoyando el ataque.",
+          "previousMistakeSan": "Bxf7+",
+          "previousMistakeLesson": "Sacrificaste tu alfil sin suficientes piezas apoyando el ataque.",
+          "sourceGameLabel": "Partida real · Apertura Italiana (2026-11-18)"
+        }
+      ],
+      "fromRealGames": true,
+      "createdAt": "2026-11-21T22:52:41.740Z"
+    },
+    {
+      "id": "flash-tactics-1795301514313",
+      "title": "Sesión Relámpago: Táctica y Combinaciones",
+      "category": "tactics",
+      "difficulty": "Personalizada",
+      "targetWeakness": "Retrasar el enroque en la apertura",
+      "summary": "Entrenamiento intensivo de repetición espaciada: resuelve tus posiciones críticas reales sin ayudas para fijar el patrón correcto a la primera.",
+      "keyTakeaways": [
+        "Calcula las amenazas del rival antes de mover cualquier pieza.",
+        "Prioriza la seguridad de tu rey y comprueba que ninguna pieza quede sin defensa.",
+        "Resuelve la serie sin pistas para obtener Dominio Real (+6 pts)."
+      ],
+      "drills": [
+        {
+          "id": "remedial-game-1795300761233-17-1",
+          "prompt": "Posición real de tu partida (Apertura de Peón de Rey): aquí cometiste un fallo (error grave). Encuentra una jugada mucho más sólida para corregir esa situación.",
+          "fen": "r2qkb1r/ppp2ppp/2n5/4p3/6Q1/2nP4/PPP2PPP/R1B1KBNR w KQkq - 0 9",
+          "playerColor": "w",
+          "solutionUci": "b2c3",
+          "solutionSan": "bxc3",
+          "hint": "Observa qué caballo del rival está sin defensa o mal protegido para capturarlo con tu peón.",
+          "explanation": "¡Bien corregido! El rival tenía un caballo sin defensa que podías capturar gratis. Conviene aprovechar la captura de su caballo con tu peón.",
+          "previousMistakeSan": "Qc4",
+          "previousMistakeLesson": "El rival tenía un caballo sin defensa que podías capturar gratis. Conviene aprovechar la captura de su caballo con tu peón.",
+          "sourceGameLabel": "Partida real · Apertura de Peón de Rey (2026-11-21)"
+        },
+        {
+          "id": "remedial-game-1795300761233-27-0",
+          "prompt": "Posición real de tu partida (Apertura de Peón de Rey): aquí cometiste un fallo (error grave). Encuentra una jugada mucho más sólida para corregir esa situación.",
+          "fen": "r3k2r/ppp2ppp/2n5/4p3/5q2/3P4/QPPK2PP/R4BNR w kq - 0 14",
+          "playerColor": "w",
+          "solutionUci": "d2e2",
+          "solutionSan": "Ke2",
+          "hint": "Busca una jugada segura que coordine tus piezas y proteja a tu rey.",
+          "explanation": "¡Bien corregido! Era más preciso reposicionar tu rey para coordinar mejor la defensa y el ataque. Era más preciso reposicionar tu rey para coordinar mejor la defensa y el ataque.",
+          "previousMistakeSan": "Kc3",
+          "previousMistakeLesson": "Era más preciso reposicionar tu rey para coordinar mejor la defensa y el ataque. Era más preciso reposicionar tu rey para coordinar mejor la defensa y el ataque.",
+          "sourceGameLabel": "Partida real · Apertura de Peón de Rey (2026-11-21)"
+        },
+        {
+          "id": "remedial-game-1795300761233-25-2",
+          "prompt": "Posición real de tu partida (Apertura de Peón de Rey): aquí cometiste un fallo (imprecisión). Encuentra una jugada mucho más sólida para corregir esa situación.",
+          "fen": "r3k2r/ppp2ppp/2n5/4p1q1/8/3P4/QPPK1PPP/R4BNR w kq - 1 13",
+          "playerColor": "w",
+          "solutionUci": "d2e2",
+          "solutionSan": "Ke2",
+          "hint": "Busca una jugada segura que coordine tus piezas y proteja a tu rey.",
+          "explanation": "¡Bien corregido! Era más preciso reposicionar tu rey para coordinar mejor la defensa y el ataque. Era más preciso reposicionar tu rey para coordinar mejor la defensa y el ataque.",
+          "previousMistakeSan": "f4",
+          "previousMistakeLesson": "Era más preciso reposicionar tu rey para coordinar mejor la defensa y el ataque. Era más preciso reposicionar tu rey para coordinar mejor la defensa y el ataque.",
+          "sourceGameLabel": "Partida real · Apertura de Peón de Rey (2026-11-21)"
+        },
+        {
+          "id": "remedial-seed-italiana-01-17-1",
+          "prompt": "Posición real de tu partida (Apertura Italiana): aquí cometiste un fallo (error). Encuentra una jugada mucho más sólida para corregir esa situación.",
+          "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p1N1/2B1P3/3P4/PPP2PPP/RNBQK2R w KQ - 2 9",
+          "playerColor": "w",
+          "solutionUci": "b1c3",
+          "solutionSan": "Nc3",
+          "hint": "Busca una jugada segura que coordine tus piezas y proteja a tu rey.",
+          "explanation": "¡Bien corregido! Sacrificaste tu alfil sin suficientes piezas apoyando el ataque.",
+          "previousMistakeSan": "Bxf7+",
+          "previousMistakeLesson": "Sacrificaste tu alfil sin suficientes piezas apoyando el ataque.",
+          "sourceGameLabel": "Partida real · Apertura Italiana (2026-11-18)"
+        }
+      ],
+      "fromRealGames": true,
+      "createdAt": "2026-11-21T22:51:54.313Z"
+    },
+    {
+      "id": "rutina-tactics-1795204692236",
+      "title": "Rutina Correctiva: Táctica y Combinaciones",
+      "category": "tactics",
+      "difficulty": "Personalizada",
+      "targetWeakness": "Omitir capturas tácticas o piezas colgadas",
+      "summary": "Entrenamiento correctivo enfocado en \"Omitir capturas tácticas o piezas colgadas\", combinando tus posiciones reales con práctica guiada.",
+      "keyTakeaways": [
+        "Busca siempre piezas rivales sin defensa o mal protegidas antes de decidir tu jugada.",
+        "Fíjate en saltos de caballo que amenacen a dos piezas rivales a la vez.",
+        "Los jaques y capturas tienen prioridad cuando el rey enemigo está expuesto."
+      ],
+      "drills": [
+        {
+          "id": "fund-5-d1",
+          "prompt": "Juegan Blancas: Encuentra el salto de caballo que da jaque al rey enemigo y ataca a su torre de la esquina al mismo tiempo.",
+          "fen": "r3k3/8/8/1N6/8/8/8/4K3 w q - 0 1",
+          "playerColor": "w",
+          "solutionUci": "b5c7",
+          "solutionSan": "Nc7+",
+          "hint": "Salta hacia delante y a la derecha con tu caballo para amenazar simultáneamente al rey y a la torre.",
+          "explanation": "¡Bravo! Con ese salto doble el rey enemigo está obligado a moverse y en la jugada siguiente capturas su torre gratis."
+        },
+        {
+          "id": "fund-1-d1",
+          "prompt": "Juegan Blancas: Ambos bandos acaban de avanzar su peón del rey al centro. Saca tu caballo hacia el centro para atacar el peón enemigo sin defensa.",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "playerColor": "w",
+          "solutionUci": "g1f3",
+          "solutionSan": "Nf3",
+          "hint": "Lleva tu caballo del lado del rey hacia el centro, nunca hacia el borde lateral.",
+          "explanation": "¡Exacto! Desarrollaste el caballo hacia el centro: controla casillas clave, ataca el peón enemigo y abre el camino para poner a salvo a tu rey."
+        }
+      ],
+      "fromRealGames": false,
+      "createdAt": "2026-11-20T19:58:12.236Z"
+    }
+  ],
+  "reports": [],
+  "lessonScores": {
+    "real-errors-kingSafety": {
+      "bestScore": 100,
+      "lastScore": 100,
+      "gradeLabel": "Dominio Real",
+      "attempts": 3,
+      "passed": true,
+      "lastUpdatedAt": "2026-11-20T20:19:04.865Z"
+    }
+  },
+  "spacedCards": [
+    {
+      "id": "sr-1b66xe4",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 6",
+      "playerColor": "w",
+      "solutionUci": "e1g1",
+      "solutionSan": "O-O",
+      "previousMistakeSan": "Ng5",
+      "category": "kingSafety",
+      "openingName": "Apertura Italiana",
+      "sourceGameId": "seed-italiana-01",
+      "lesson": "Fallo en el posicionamiento del caballo: salió al ataque antes de poner a salvo a tu rey con el enroque.",
+      "repetitions": 0,
+      "intervalDays": 0,
+      "easeFactor": 2.5,
+      "lapses": 0,
+      "createdAt": "2026-11-18T19:54:12.062Z",
+      "nextReviewAt": "2026-11-18T19:54:12.062Z"
+    },
+    {
+      "id": "sr-l53ly7",
+      "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p1N1/2B1P3/3P4/PPP2PPP/RNBQK2R w KQ - 2 9",
+      "playerColor": "w",
+      "solutionUci": "b1c3",
+      "solutionSan": "Nc3",
+      "previousMistakeSan": "Bxf7+",
+      "category": "blunderControl",
+      "openingName": "Apertura Italiana",
+      "sourceGameId": "seed-italiana-01",
+      "lesson": "Sacrificaste tu alfil sin suficientes piezas apoyando el ataque.",
+      "repetitions": 0,
+      "intervalDays": 0,
+      "easeFactor": 2.5,
+      "lapses": 0,
+      "createdAt": "2026-11-18T19:54:12.062Z",
+      "nextReviewAt": "2026-11-18T19:54:12.062Z"
+    }
+  ]
+}

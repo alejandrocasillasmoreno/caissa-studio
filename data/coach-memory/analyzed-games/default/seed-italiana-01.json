@@ -1,0 +1,59 @@
+{
+  "gameId": "seed-italiana-01",
+  "playedAt": "2026-11-18T19:54:12.062Z",
+  "playerColor": "w",
+  "opponentElo": 550,
+  "result": "loss",
+  "termination": "Jaque mate",
+  "openingId": "italiana",
+  "openingName": "Apertura Italiana",
+  "totalMoves": 24,
+  "accuracy": 64,
+  "eloBefore": 550,
+  "eloAfter": 542,
+  "counts": {
+    "brilliantOrGood": 7,
+    "inaccuracies": 2,
+    "mistakes": 2,
+    "blunders": 1
+  },
+  "learnedMistakes": [
+    {
+      "ply": 11,
+      "playedSan": "Ng5",
+      "bestSan": "O-O",
+      "quality": "Error grave",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 6",
+      "category": "kingSafety",
+      "lesson": "Fallo en el posicionamiento del caballo: salió al ataque antes de poner a salvo a tu rey con el enroque."
+    },
+    {
+      "ply": 17,
+      "playedSan": "Bxf7+",
+      "bestSan": "Nc3",
+      "quality": "Error",
+      "fen": "r1bq1rk1/pppp1ppp/2n2n2/2b1p1N1/2B1P3/3P4/PPP2PPP/RNBQK2R w KQ - 2 9",
+      "category": "blunderControl",
+      "lesson": "Sacrificaste tu alfil sin suficientes piezas apoyando el ataque."
+    }
+  ],
+  "learnedStrengths": [
+    {
+      "ply": 3,
+      "playedSan": "Nf3",
+      "bestSan": "Nf3",
+      "quality": "Excelente",
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "category": "centerControl",
+      "lesson": "Buen posicionamiento inicial de tu caballo presionando el centro desde el principio."
+    }
+  ],
+  "categoryScores": {
+    "opening": 72,
+    "tactics": 54,
+    "kingSafety": 48,
+    "centerControl": 78,
+    "endgame": 52,
+    "blunderControl": 56
+  }
+}

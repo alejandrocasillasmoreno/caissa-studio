@@ -1,0 +1,6 @@
+{
+  "name": "Caissa Studio",
+  "description": "Academia interactiva de ajedrez con entrenador adaptativo, análisis táctico en tiempo real, biblioteca de aperturas y clases personalizadas basadas en tu historial.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

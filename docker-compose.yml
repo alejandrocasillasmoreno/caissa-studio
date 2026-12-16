@@ -1,0 +1,24 @@
+services:
+  caissa-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - MEMORY_DATA_DIR=/app/data/coach-memory
+    volumes:
+      - coach_memory_data:/app/data/coach-memory
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  coach_memory_data:
+    driver: local

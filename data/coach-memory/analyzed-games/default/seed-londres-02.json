@@ -1,0 +1,59 @@
+{
+  "gameId": "seed-londres-02",
+  "playedAt": "2026-11-19T19:54:12.062Z",
+  "playerColor": "w",
+  "opponentElo": 540,
+  "result": "win",
+  "termination": "Jaque mate",
+  "openingId": "londres",
+  "openingName": "Sistema Londres",
+  "totalMoves": 30,
+  "accuracy": 76,
+  "eloBefore": 542,
+  "eloAfter": 566,
+  "counts": {
+    "brilliantOrGood": 11,
+    "inaccuracies": 2,
+    "mistakes": 1,
+    "blunders": 0
+  },
+  "learnedMistakes": [
+    {
+      "ply": 19,
+      "playedSan": "Qd2",
+      "bestSan": "Nxe5",
+      "quality": "Imprecisión",
+      "fen": "r2q1rk1/ppp1bppp/2n1pn2/3p4/3P1B2/2NBPN2/PPP2PPP/R2Q1RK1 w - - 0 10",
+      "category": "tactics",
+      "lesson": "Revisa siempre si el rival dejó una pieza o peón central sin suficiente defensa."
+    }
+  ],
+  "learnedStrengths": [
+    {
+      "ply": 5,
+      "playedSan": "Bf4",
+      "bestSan": "Bf4",
+      "quality": "Excelente",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+      "category": "opening",
+      "lesson": "Sacaste tu alfil al juego antes de bloquear su diagonal con tus propios peones centrales."
+    },
+    {
+      "ply": 13,
+      "playedSan": "O-O",
+      "bestSan": "O-O",
+      "quality": "Excelente",
+      "fen": "r1bq1rk1/ppp1bppp/2n1pn2/3p4/3P1B2/2NBPN2/PPP2PPP/RN1QK2R w KQ - 4 7",
+      "category": "kingSafety",
+      "lesson": "Enroque oportuno manteniendo el rey protegido."
+    }
+  ],
+  "categoryScores": {
+    "opening": 82,
+    "tactics": 66,
+    "kingSafety": 79,
+    "centerControl": 80,
+    "endgame": 74,
+    "blunderControl": 75
+  }
+}
