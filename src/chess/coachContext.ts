@@ -6,6 +6,7 @@ import {
   evaluateBoardWhiteCp,
   getAttackedEnemyTargets,
   rankMoves,
+  type ScoredCandidate,
 } from './engine';
 import { detectOpening } from './openings';
 import type { MoveArrow, MoveQuality, PieceColor, UserLearningProfile } from './types';
@@ -54,10 +55,14 @@ export interface CoachPositionGrounding {
   stepByStepHints: string[];
   evalLabel: string;
   engineDigestForPrompt: string;
+  /** Candidatos ordenados por preferencia del motor (incluye overrides de Stockfish). */
+  candidates: ScoredCandidate[];
+  /** Línea principal (PV) sugerida por el motor en UCI, si está disponible. */
+  enginePvLine?: string[];
 }
 
 export interface DetailedCoachExplanation {
-  source: 'gemini' | 'engine';
+  source: 'stockfish' | 'local';
   headline: string;
   explanation: string;
   playedComparison?: string;
@@ -271,6 +276,53 @@ function deriveBestMoveConcreteReason(
   return { whyConcrete, rememberRule };
 }
 
+/** Línea principal sugerida por un motor externo (Stockfish) para enriquecer el análisis. */
+export interface ExternalEngineGrounding {
+  bestMoveUci: string;
+  evalWhiteCp: number;
+  /** PV en UCI (mejor línea calculada por el motor) */
+  pvUci?: string[];
+  /** Alias legible de la línea principal en UCI */
+  pvLine?: string[];
+  /** Jugadas alternativas en UCI ordenadas por preferencia del motor */
+  alternativeUcis?: string[];
+}
+
+function uciFromMove(move: Move): string {
+  return `${move.from}${move.to}${move.promotion ?? ''}`;
+}
+
+/**
+ * Reordena los candidatos locales priorizando la mejor jugada y alternativas
+ * reportadas por Stockfish, conservando metadatos legales de chess.js.
+ */
+function applyEngineOverride<T extends { move: Move; uci: string; evalSideCp: number }>(
+  candidates: T[],
+  override: ExternalEngineGrounding
+): T[] {
+  if (candidates.length === 0) return candidates;
+  const sideFactor = candidates[0].move.color === 'w' ? 1 : -1;
+  const index = new Map(candidates.map((c, idx) => [uciFromMove(c.move), idx]));
+  const ordered: T[] = [];
+  const pushUci = (uci: string | undefined, evalWhiteCp?: number) => {
+    if (!uci) return;
+    const idx = index.get(uci.toLowerCase());
+    if (idx === undefined || ordered.includes(candidates[idx])) return;
+    const candidate = candidates[idx];
+    if (evalWhiteCp !== undefined) {
+      ordered.push({ ...candidate, evalWhiteCp, evalSideCp: evalWhiteCp * sideFactor });
+    } else {
+      ordered.push(candidate);
+    }
+  };
+  pushUci(override.bestMoveUci, override.evalWhiteCp);
+  for (const alt of override.alternativeUcis ?? []) pushUci(alt);
+  for (const c of candidates) {
+    if (!ordered.includes(c)) ordered.push(c);
+  }
+  return ordered;
+}
+
 export function buildPositionCoachContext(params: {
   fen: string;
   playedUci?: string;
@@ -278,6 +330,7 @@ export function buildPositionCoachContext(params: {
   playedQuality?: MoveQuality | string;
   sanHistory?: string[];
   playerColor?: PieceColor;
+  engineOverride?: ExternalEngineGrounding;
 }): CoachPositionGrounding {
   const chess = new Chess(params.fen);
   const turn = chess.turn();
@@ -288,7 +341,10 @@ export function buildPositionCoachContext(params: {
   const phase = detectPhase(chess, sanHistory);
   const materialSummary = computeMaterialSummary(chess, perspective);
 
-  const candidates = rankMoves(params.fen, 2, 1600);
+  let candidates = rankMoves(params.fen, 2, 1600);
+  if (params.engineOverride?.bestMoveUci) {
+    candidates = applyEngineOverride(candidates, params.engineOverride);
+  }
   const best = candidates[0];
   const second = candidates[1];
 
@@ -483,6 +539,8 @@ export function buildPositionCoachContext(params: {
     stepByStepHints,
     evalLabel,
     engineDigestForPrompt,
+    candidates,
+    enginePvLine: params.engineOverride?.pvLine,
   };
 }
 
@@ -509,13 +567,20 @@ export function buildEngineDeepExplanation(params: {
   sanHistory?: string[];
   playerColor?: PieceColor;
   profile: UserLearningProfile;
+  /** Contexto ya calculado (por ejemplo, enriquecido con Stockfish desde el servidor). */
+  grounding?: CoachPositionGrounding;
+  /** Nombre del motor usado para encabezar la explicación didáctica. */
+  engineName?: string;
 }): DetailedCoachExplanation {
-  const g = buildPositionCoachContext(params);
+  const g = params.grounding ?? buildPositionCoachContext(params);
   const topWeakness = params.profile.recurringWeaknesses[0];
-  const bestCandidate = rankMoves(params.fen, 2, 1600)[0];
+  // Usa el candidato ya ordenado del grounding (incluye overrides de Stockfish)
+  // para que el titular coincida con la mejor jugada reportada.
+  const bestCandidate = g.candidates[0] ?? rankMoves(params.fen, 2, 1600)[0];
   const shortBestPhrase = bestCandidate
     ? describeHeadlinePhrase(new Chess(params.fen), bestCandidate.move)
     : 'coordinar mejor tus piezas';
+  const engineName = params.engineName ?? (g.enginePvLine && g.enginePvLine.length > 0 ? 'Stockfish' : 'el motor local');
 
   const headline = g.playedMovePlain
     ? g.playedArrow
@@ -546,7 +611,7 @@ export function buildEngineDeepExplanation(params: {
     : `Para tu nivel (${params.profile.currentElo} ELO): comprueba siempre qué pieza amenaza el rival antes de soltar tu jugada.`;
 
   return {
-    source: 'engine',
+    source: engineName === 'Stockfish' ? 'stockfish' : 'local',
     headline: sanitizeAlgebraicNotation(headline),
     explanation: sanitizeAlgebraicNotation(explanation),
     playedComparison: playedComparison ? sanitizeAlgebraicNotation(playedComparison) : undefined,

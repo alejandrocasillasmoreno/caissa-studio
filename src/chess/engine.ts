@@ -956,12 +956,24 @@ function detectImmediateOpponentThreat(chessAfter: Chess, cpLoss: number): strin
   return undefined;
 }
 
-export function analyzePlayerMove(fenBefore: string, moveInput: string | { from: string; to: string; promotion?: string }, ply: number): MoveAnalysis | null {
+/** Referencia de mejor jugada proporcionada por un motor externo (p. ej. Stockfish). */
+export interface ExternalEngineReference {
+  bestMoveUci: string;
+  evalBeforeWhiteCp?: number;
+  evalAfterPlayedWhiteCp?: number;
+}
+
+export function analyzePlayerMove(
+  fenBefore: string,
+  moveInput: string | { from: string; to: string; promotion?: string },
+  ply: number,
+  external?: ExternalEngineReference
+): MoveAnalysis | null {
   const chessBefore = new Chess(fenBefore);
   const candidates = rankMoves(fenBefore, 2, 1600);
   if (candidates.length === 0) return null;
 
-  const best = candidates[0];
+  const localBest = candidates[0];
   const chessAfter = new Chess(fenBefore);
   let played: Move;
   try {
@@ -973,17 +985,30 @@ export function analyzePlayerMove(fenBefore: string, moveInput: string | { from:
   const playerColor = played.color;
   const colorFactor = playerColor === 'w' ? 1 : -1;
   const playedUci = `${played.from}${played.to}${played.promotion ?? ''}`;
+
+  // Prioriza la mejor jugada del motor externo (Stockfish); si no coincide con una
+  // jugada legal local, cae al candidato del motor negamax local.
+  const externalBestIndex = external ? candidates.findIndex((c) => c.uci === external.bestMoveUci) : -1;
+  const useExternal = external !== undefined && externalBestIndex >= 0;
+  const best = useExternal ? candidates[externalBestIndex] : localBest;
   const isBest = playedUci === best.uci;
 
-  const evalBeforeCp = best.evalWhiteCp;
+  const evalBeforeCp = useExternal && external?.evalBeforeWhiteCp !== undefined
+    ? external.evalBeforeWhiteCp
+    : best.evalWhiteCp;
   const playedCandidate = candidates.find((c) => c.uci === playedUci);
-  const evalAfterCp = isBest
-    ? best.evalWhiteCp
-    : playedCandidate
-      ? playedCandidate.evalWhiteCp
-      : evaluateBoardWhiteCp(chessAfter);
+  const evalAfterCp =
+    useExternal && isBest && external?.evalBeforeWhiteCp !== undefined
+      ? external.evalBeforeWhiteCp
+      : useExternal && external?.evalAfterPlayedWhiteCp !== undefined
+        ? external.evalAfterPlayedWhiteCp
+        : isBest
+          ? best.evalWhiteCp
+          : playedCandidate
+            ? playedCandidate.evalWhiteCp
+            : evaluateBoardWhiteCp(chessAfter);
 
-  const rawLoss = (best.evalWhiteCp - evalAfterCp) * colorFactor;
+  const rawLoss = (evalBeforeCp - evalAfterCp) * colorFactor;
   const cpLoss = isBest ? 0 : Math.max(0, Math.round(rawLoss));
   const rawQuality = classifyQuality(cpLoss, isBest, chessAfter.isCheckmate());
   const motifs = extractMotifsForMove(chessBefore, chessAfter, played, best.move, cpLoss, ply);
